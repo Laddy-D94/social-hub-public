@@ -1,0 +1,12 @@
+[Unit]
+Description=Poll social-hub inboxes (telegram and gmessages). Never sends.
+Documentation=file://%h/Projects/social-hub/scripts/poll-all.sh
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/social-hub
+EnvironmentFile=%h/Projects/social-hub/.env
+ExecStart=%h/Projects/social-hub/scripts/poll-all.sh
+# poll-all.sh budgets 540s (telegram) + 900s (gmessages). Let those timeouts win.
+TimeoutStartSec=1600
+Nice=10

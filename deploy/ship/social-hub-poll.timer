@@ -1,0 +1,14 @@
+[Unit]
+Description=Poll social-hub every 10 minutes. Never sends.
+
+[Timer]
+# Cadence is 10 minutes after the service last started.
+# OnStartupSec arms the first poll; OnUnitActiveSec alone does not schedule one.
+OnStartupSec=2min
+OnUnitActiveSec=10min
+AccuracySec=1min
+Persistent=true
+Unit=social-hub-poll.service
+
+[Install]
+WantedBy=timers.target

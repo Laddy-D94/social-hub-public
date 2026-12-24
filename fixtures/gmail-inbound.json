@@ -1,0 +1,22 @@
+{
+  "spoke": "gmail",
+  "account": {
+    "external_account_key": "owner@example.com",
+    "handle": "owner@example.com",
+    "display_name": "Inbox Owner"
+  },
+  "message": {
+    "id": "18fabcgmailsocial001",
+    "threadId": "18fthreadsocial001",
+    "subject": "Coffee this weekend?",
+    "sender": "Alex Rivera <alex@example.com>",
+    "to_recipients": ["owner@example.com"],
+    "cc_recipients": [],
+    "date": "2026-09-04T18:10:00.000Z",
+    "label_ids": ["INBOX", "UNREAD"],
+    "snippet": "Want to grab coffee this weekend?",
+    "plaintext_body": "Hey there — want to grab coffee this weekend?",
+    "html_body": "<p>Hey there — want to grab coffee this weekend?</p>",
+    "attachments": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "spoke": "gmail",
+  "account": {
+    "external_account_key": "owner@example.com",
+    "handle": "owner@example.com",
+    "display_name": "Inbox Owner"
+  },
+  "message": {
+    "id": "18fabcgmailjob000001",
+    "threadId": "18fthreadjob000001",
+    "subject": "USAJOBS: your application was received",
+    "sender": "USAJOBS <no-reply@usajobs.gov>",
+    "to_recipients": ["owner@example.com"],
+    "date": "2026-09-04T17:00:00.000Z",
+    "label_ids": ["INBOX", "UNREAD", "JOB"],
+    "snippet": "Your application for the vacancy announcement was received.",
+    "plaintext_body": "Your application for the vacancy announcement was received. This is a delegated examining notice.",
+    "attachments": []
+  }
+}

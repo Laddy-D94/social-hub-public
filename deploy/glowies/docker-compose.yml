@@ -1,0 +1,53 @@
+# Tailnet-only social-hub stack for <your-host>.
+# sqld is published on 127.0.0.1 and <tailnet-ip> only. Nothing binds 0.0.0.0.
+# No Tailscale Funnel. gRPC 5001 and the admin API are not published.
+# 18082 is free on this box (18081, 8010, 8011, and 8788 are not).
+
+name: social-hub
+
+services:
+  sqld:
+    image: ghcr.io/tursodatabase/libsql-server:v0.24.33
+    restart: unless-stopped
+    environment:
+      SQLD_NODE: primary
+      SQLD_DB_PATH: /var/lib/sqld/social-inbox.db
+      # Inside the container only. The host sockets are the ports: list below.
+      SQLD_HTTP_LISTEN_ADDR: 0.0.0.0:8080
+      SQLD_GRPC_LISTEN_ADDR: 127.0.0.1:5001
+      SQLD_AUTH_JWT_KEY: ${SQLD_AUTH_JWT_KEY:?set SQLD_AUTH_JWT_KEY in deploy/glowies/.env}
+    volumes:
+      - sqld-data:/var/lib/sqld
+    ports:
+      - "127.0.0.1:18082:8080"
+      - "${SQLD_TAILNET_IP:?set SQLD_TAILNET_IP}:18082:8080"
+    # GET /health is unauthenticated and returns 200 once sqld is listening on 8080.
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'bash -c ''exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n" >&3 && head -n 1 <&3 | grep -q " 200 "'''
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  social-hub:
+    build:
+      context: ../..
+      dockerfile: deploy/glowies/Dockerfile
+    restart: unless-stopped
+    init: true
+    # Host network so HOST is the real listen address (loopback or the tailnet IP).
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      PORT: "8788"
+      HOST: ${SOCIAL_HUB_HOST:-127.0.0.1}
+      LIBSQL_URL: ${LIBSQL_URL:-http://127.0.0.1:18082}
+    depends_on:
+      sqld:
+        condition: service_healthy
+
+volumes:
+  sqld-data:

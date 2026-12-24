@@ -1,0 +1,33 @@
+{
+  "spoke": "telegram",
+  "account": {
+    "external_account_key": "100000001",
+    "handle": "owner_tg",
+    "display_name": "Laine"
+  },
+  "dialog": {
+    "id": "200000002",
+    "title": "Alex",
+    "messages": [
+      {
+        "id": 41,
+        "chat_id": 200000002,
+        "date": "2026-09-04T18:40:00.000Z",
+        "out": false,
+        "text": "You around later?",
+        "from_user": {
+          "id": 200000002,
+          "username": "alex_tg",
+          "first_name": "Alex",
+          "type": "private"
+        },
+        "chat": {
+          "id": 200000002,
+          "username": "alex_tg",
+          "first_name": "Alex",
+          "type": "private"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "spoke": "x",
+  "account": {
+    "external_account_key": "1234567890",
+    "handle": "inbox_owner",
+    "display_name": "Laine"
+  },
+  "post": {
+    "id": "1960000000000000001",
+    "text": "@inbox_owner you around later?",
+    "author_id": "9988776655",
+    "conversation_id": "1960000000000000001",
+    "created_at": "2026-09-04T18:22:00.000Z",
+    "username": "alex_on_x"
+  },
+  "includes": {
+    "users": [
+      {
+        "id": "9988776655",
+        "username": "alex_on_x",
+        "name": "Alex"
+      }
+    ]
+  }
+}

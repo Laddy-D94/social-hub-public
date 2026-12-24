@@ -1,0 +1,40 @@
+{
+  "name": "social-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/db/migrate.test.ts src/db/import-sqlite.test.ts src/env.test.ts src/inbox/inbox.test.ts src/normalize/normalize.test.ts src/spokes/send.test.ts src/spokes/telegram/telegram.test.ts src/spokes/telegram/login.test.ts src/spokes/telegram/poll.test.ts src/spokes/telegram/send.test.ts src/spokes/gmessages/gmessages.test.ts src/spokes/gmessages/poll.test.ts src/spokes/gmessages/send.test.ts src/mcp/auth.test.ts src/http.test.ts",
+    "telegram:connect": "tsx src/spokes/telegram/cli.ts",
+    "gmessages:connect": "tsx src/spokes/gmessages/cli.ts",
+    "gmessages:poll": "tsx src/spokes/gmessages/poll-cli.ts",
+    "gmessages:send": "tsx src/spokes/gmessages/send-cli.ts",
+    "telegram:login": "tsx src/spokes/telegram/login-cli.ts",
+    "telegram:poll": "tsx src/spokes/telegram/poll-cli.ts",
+    "telegram:send": "tsx src/spokes/telegram/send-cli.ts",
+    "mcp": "tsx src/index.ts",
+    "mcp:http": "tsx src/http.ts",
+    "start": "tsx src/index.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "import:sqlite": "tsx scripts/import-sqlite.ts",
+    "normalize:fixture": "tsx src/normalize/cli.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15",
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "@vercel/node": "^12.0.1",
+    "playwright-core": "^1.63.0",
+    "teleproto": "^1.229.0",
+    "ulid": "^2.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

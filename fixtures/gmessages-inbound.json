@@ -1,0 +1,31 @@
+{
+  "spoke": "gmessages",
+  "account": {
+    "external_account_key": "+15555550100",
+    "handle": "+15555550100",
+    "display_name": "Laine"
+  },
+  "conversation": {
+    "id": "rcs:conv:alex",
+    "title": "Alex",
+    "participants": [
+      {
+        "phone": "+15555550199",
+        "name": "Alex"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg-1001",
+        "conversationId": "rcs:conv:alex",
+        "timestamp": "2026-09-09T16:20:00.000Z",
+        "incoming": true,
+        "text": "On my way",
+        "sender": {
+          "phone": "+15555550199",
+          "name": "Alex"
+        }
+      }
+    ]
+  }
+}
